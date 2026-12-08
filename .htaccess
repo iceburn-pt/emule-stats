@@ -1,0 +1,19 @@
+# Disable directory listing
+Options -Indexes
+
+# Block direct access to .met files, dotfiles, CLI, router, and docs
+<FilesMatch "(^\.|\.met$|^cli\.php$|^router\.php$|^README.*\.md$|^LICENSE$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block direct access to internal directories
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(src|lang|templates|tests)/ - [F,L]
+</IfModule>
